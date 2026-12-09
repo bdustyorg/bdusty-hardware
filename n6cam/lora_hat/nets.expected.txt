@@ -1,0 +1,42 @@
+# N6 sense hat (LoRa hat v2) -- expected net membership (PLAN.md "v2", "Schematic (v2 blocks)"; radio nets as v1).
+# One net per block; member list is order-independent (checked as a set).
+# Port names are the circuit.json source-port names: Q1 pin1 = G, pin2 = S,
+# pin3 = D; J3 pads are named by their signal (J3.1 VBAT ... J3.10 V3V3).
+# NC = must NOT appear on any net above.
+
+GND: J1.GND_A, J2.GND_B, U2.GND1, U2.GND2, U2.GND3, U2.GND4, U2.GND5, U2.GND6, U2.GND7, U2.GND8, U2.GND9, U2.GND10, U1.GND, C1.pin2, C2.pin2, R3.pin2, R4.pin1, J4.GND, J4.pin2_internal_1, J3.GND1, J3.GND2, Q1.pin2, R6.pin2, C4.pin2, U3.GND, C7.pin2, R7.pin2, U4.GND, C5.pin2, C6.pin2
+V3V3: J1.V3V3_A, J2.V3V3_B, U2.VCC, U1.VCC, C1.pin1, C2.pin1, R1.pin1, R2.pin1, J3.V3V3, SJ1.V3V3
+VBAT: J3.VBAT, J3.LED_A, C4.pin1, U4.VIN, C5.pin1
+
+# radio (unchanged from v1)
+SPI_MOSI: J1.P0_MOSI, U2.MOSI
+SPI_MISO: J1.P1_MISO, U2.MISO
+SPI_SCK: J1.P2_SCK, U2.SCK
+SPI_NSS: J1.P3_NSS, U2.NSS, R1.pin2
+RADIO_NRST: J2.P7_NRST, U2.NRST, R2.pin2
+RADIO_BUSY: J2.P8_BUSY, U2.BUSY
+RADIO_DIO1: J2.P9_DIO1, U2.DIO1
+DIO2_TXEN: U2.DIO2, U2.TXEN, U1.A, R3.pin1
+RXEN: U1.Y, U2.RXEN, R4.pin2
+RF_ANT: U2.ANT, R5.pin2
+RF_UFL: R5.pin1, J4.SIGNAL
+
+# IR strobe
+STROBE_P4: J1.P4, R8.pin1
+STROBE_RC: R8.pin2, C3.pin1
+STROBE_G: C3.pin2, R6.pin1, Q1.pin1
+LED_K: Q1.pin3, J3.LED_K
+
+# PIR
+PIR_V: J3.PIR_V, SJ1.COM, U3.VCC, C7.pin1
+PIR_LDO: U4.VOUT, C6.pin1, SJ1.LDO
+PIR_OUT: J3.PIR_OUT, R7.pin1, U3.A, SJ2.DIRECT
+PIR_INV: U3.Y, SJ2.INV
+PIR_WAKE: SJ2.COM, J2.P11
+
+# UART7 wire pads (companion fallback)
+UART7_TX: J2.P14, J3.TX7
+UART7_RX: J2.P13, J3.RX7
+
+# not connected -- these ports must not be members of any net above:
+NC: J1.P6, J1.P5, J1.RAW, J1.WKUP2, J1.ETH_LED, J1.ETH_RXN, J1.ETH_RXP, J1.ETH_TXN, J1.ETH_TXP, J2.BOOT0, J2.P15, J2.P16, J2.P17, J2.P18, J2.RESET, J2.P10, J2.VIN, U1.NC, U3.NC

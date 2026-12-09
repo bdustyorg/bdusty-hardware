@@ -1,0 +1,34 @@
+# CAD exports and renders are build products of the *.step.py sources.
+*.step
+*.stp
+*.STEP
+*.stl
+*.3mf
+*.glb
+*.png
+*.jpg
+*.pdf
+export/
+rt1062cam/case/review/rt1062-case-review.html
+
+# Vendor/reference board models are INPUTS -- a downloaded XIAO, MG90S, N20,
+# LiPo or bq25185 model cannot be regenerated from anything here. They live
+# under ref/ (also ref/<vendor>/), so un-ignore every STEP below a ref/ dir.
+!**/ref/**/*.step
+!**/ref/**/*.stp
+!**/ref/**/*.STEP
+# ...but not cadgen's own caches under them.
+**/__cadgen__/
+__pycache__/
+
+# tscircuit build output and dependencies (boards build in tsci-box volumes)
+node_modules/
+dist/
+.tscircuit/
+package-lock.json
+bun.lock
+bun.lockb
+
+# secrets never belong here
+.env
+*.env

@@ -1,0 +1,9 @@
+{
+  "name": "n6-lora-hat",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "OpenMV N6 LoRa hat (tscircuit); build with tsci-box or tsci",
+  "main": "index.circuit.tsx",
+  "devDependencies": { "tscircuit": "0.0.3012" }
+}

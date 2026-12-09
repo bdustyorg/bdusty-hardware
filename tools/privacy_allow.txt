@@ -1,0 +1,6 @@
+# Exceptions to the built-in patterns of tools/privacy_check.py, one per line:
+# path-glob<TAB>regex<TAB>reason
+# The regex is searched in the offending line. Denylist hits cannot be allowed here.
+*ref/*.step	^[A-Z0-9_ (),.+\-#=$*;]*('[A-Za-z0-9 _]*'[A-Z0-9_ (),.+\-#=$*;]*)*$	vendor STEP model data lines (CAD coordinates in mm, B-spline knots); quoted strings limited to plain words, so no paths, e-mails or hosts
+*ref/*.step	^#[0-9]+=DESCRIPTIVE_REPRESENTATION_ITEM\('cadpy:sourceHash','[0-9a-f]{64}'\);$	cadgen source-hash stamp in a reference STEP model, not a key
+*/check-*.txt	bbox: +-?[0-9.e+-]+ <= x <= 	cadgen check report bounding boxes in mm, not coordinates on Earth

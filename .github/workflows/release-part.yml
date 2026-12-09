@@ -1,0 +1,112 @@
+name: Build and publish a part's CAD exports
+
+# Sources only live in this repo: STEP/STL/3MF/GLB are build products, ignored
+# by .gitignore and produced here on a tag.
+#
+# Only parts whose model scripts use cadgen's decorator contract
+# (@step/@stl/@threemf, cadgen >= 0.5) export anything here; today that is
+# xiaocam1/puckcase. Parts still on the retired gen_step() contract are built
+# locally (see README.md); a tag on one of them fails at the export step
+# instead of publishing an empty release.
+#
+#   git tag xiaocam1/puckcase/v5 && git push --tags
+#
+# The tag is <dir>/<version>: everything before the last segment is the part
+# directory, so any depth works.
+
+on:
+  workflow_dispatch:
+    inputs:
+      part:
+        description: "part directory, e.g. xiaocam1/puckcase"
+        required: true
+  push:
+    tags:
+      - "*/v*"
+
+permissions:
+  contents: write
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      # cadquery-ocp is a very large wheel; without a cache every tag build
+      # spends minutes on OCCT.
+      - name: Cache pip
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: cadgen-${{ runner.os }}-${{ hashFiles('.github/workflows/release-part.yml') }}
+
+      # Pinned, not floating: STEP output is not guaranteed byte-identical
+      # across OCCT versions, so a rebuild of an old tag must use the same
+      # toolchain it shipped with. Keep in step with CADGEN_VERSION in the Makefile.
+      - name: Install cadgen
+        run: pip install "cadgen==0.7.26"
+
+      - name: Resolve the part
+        id: part
+        shell: bash
+        run: |
+          if [ -n "${{ inputs.part }}" ]; then
+            part="${{ inputs.part }}"; version="manual"
+          else
+            ref="${GITHUB_REF#refs/tags/}"
+            part="${ref%/*}"; version="${ref##*/}"
+          fi
+          test -d "$part" || { echo "::error::no such part directory: $part"; exit 1; }
+          echo "part=$part" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "slug=$(echo "$part" | tr / -)" >> "$GITHUB_OUTPUT"
+
+      - name: Run the part's checks
+        shell: bash
+        working-directory: ${{ steps.part.outputs.part }}
+        run: |
+          shopt -s nullglob
+          found=0
+          for c in check*.py checks.py verify.py; do
+            echo "== $c"; python "$c" || exit 1; found=1
+          done
+          [ "$found" = 1 ] || echo "no check script in this part; exports only"
+
+      - name: Export every model
+        shell: bash
+        working-directory: ${{ steps.part.outputs.part }}
+        run: |
+          # A model script IS the build: the @step/@stl/@threemf decorators
+          # write their outputs when the module runs. cadgen's own subcommands
+          # operate on existing STEP documents, not on these scripts.
+          shopt -s nullglob
+          n=0
+          for m in *.step.py; do
+            echo "== $m"
+            python "$m" || exit 1
+            n=$((n+1))
+          done
+          [ "$n" -gt 0 ] || { echo "::error::no *.step.py in this part"; exit 1; }
+          mkdir -p "$GITHUB_WORKSPACE/_dist"
+          for f in *.step *.stl *.3mf *.glb; do cp "$f" "$GITHUB_WORKSPACE/_dist/"; done
+          ls -la "$GITHUB_WORKSPACE/_dist"
+          files=("$GITHUB_WORKSPACE"/_dist/*)
+          [ ${#files[@]} -gt 0 ] || { echo "::error::no exports written; this part still uses the gen_step() contract (see README.md)"; exit 1; }
+
+      - name: Publish
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: ${{ steps.part.outputs.part }} ${{ steps.part.outputs.version }}
+          files: _dist/*
+          body: |
+            CAD exports for `${{ steps.part.outputs.part }}`, built from the
+            sources at this tag with cadgen 0.7.26.
+
+            These are build products. The repo holds only the `*.step.py`
+            sources they come from.
