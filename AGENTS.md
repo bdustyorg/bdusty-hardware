@@ -1,6 +1,6 @@
-# dusty-hardware: notes for agents
+# bdusty-hardware: notes for agents
 
-CAD and PCB design sources for the dusty cameras, laid out by camera id
+CAD and PCB design sources for the bdusty cameras, laid out by camera id
 (`n6cam/`, `rt1062cam/`, `xiaocam1/`) plus shared parts (`puck/`, `common/`).
 Read `README.md` first, then the README of the part you touch.
 

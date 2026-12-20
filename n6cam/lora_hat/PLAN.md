@@ -149,7 +149,7 @@ LCSC stock and prices were not checked for this revision. Bottom-side parts
 # v1 plan (2026-09-13), kept for history
 
 A plug-on hat for the OpenMV N6 that gives `n6cam` the `mesh` capability of
-the camera firmware's `docs/camera_operation.md` §2 (dusty-cam repo): a MeshCore radio the camera can use to post
+the camera firmware's `docs/camera_operation.md` §2 (bdusty-cam repo): a MeshCore radio the camera can use to post
 detections and status to the existing mesh (`BaseStation`, a Heltec V4 on the
 base station host, and `Repeater1`), and to receive short commands, without a
 phone or WiFi in range. Designed in tscircuit, fabbed and assembled at
@@ -188,7 +188,7 @@ MeshCore on it); (4) SPI4 on P15–P18 (shared with the Ethernet PHY, needs a
 
 ## 1. What the camera does with it (software contract)
 
-Group-text messages on a **private MeshCore channel** ("dusty", 16-byte
+Group-text messages on a **private MeshCore channel** ("bdusty", 16-byte
 PSK in `secrets.py`), radio preset identical to the rest of the mesh:
 910.525 MHz, BW 62.5 kHz, SF7, CR 4/5, +22 dBm max.
 

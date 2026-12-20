@@ -1,4 +1,4 @@
-"""Shared enclosure features for the dusty camera cases.
+"""Shared enclosure features for the bdusty camera cases.
 
 Units mm, Z up, authored in the *board* frame (see pcbkit.py conventions).
 

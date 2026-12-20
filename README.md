@@ -1,8 +1,8 @@
-# dusty-hardware
+# bdusty-hardware
 
-CAD and PCB sources for the dusty cameras, by camera id. Part of the dusty
-family: [`dusty`](https://github.com/owlmoshpit/dusty) (mesh CLI, base station,
-relay), [`dusty-cam`](https://github.com/owlmoshpit/dusty-cam) (camera firmware,
+CAD and PCB sources for the bdusty cameras, by camera id. Part of the bdusty
+family: [`bdusty`](https://github.com/bdustyorg/bdusty) (mesh CLI, base station,
+relay), [`bdusty-cam`](https://github.com/bdustyorg/bdusty-cam) (camera firmware,
 phone app, camera hub) and this repo (the physical parts).
 
 Everything here is design source. STEP/STL/3MF/GLB exports, renders and board

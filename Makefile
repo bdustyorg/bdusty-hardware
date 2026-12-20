@@ -1,4 +1,4 @@
-# dusty-hardware. Boards build only through tsci-box (or a plain tsci install);
+# bdusty-hardware. Boards build only through tsci-box (or a plain tsci install);
 # CAD scripts run with the pinned cadgen below.
 
 PYTHON ?= python3
